@@ -30,6 +30,7 @@ public class TarefasController {
     @PostMapping
     @Operation(summary = "Salvar tarefas de usuáros", description = "Cria uma nova tarefa")
     @ApiResponse(responseCode = "200", description = "Tarefa salva com sucesso")
+    @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<TarefaDTOResponse> gravarTarefas(@RequestHeader(name = "Authorization", required = false) String token,
                                                            @RequestBody TarefaDTORequest tarefaDTO) {
@@ -39,6 +40,7 @@ public class TarefasController {
     @GetMapping("/eventos")
     @Operation(summary = "Busca tarefas por período", description = "busca tarefas cadastradas por período")
     @ApiResponse(responseCode = "200", description = "Tarefas encontradas com sucesso")
+    @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<List<TarefaDTOResponse>> buscaListaDeTarefaPorPeriodo(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dataInicial,
@@ -50,6 +52,8 @@ public class TarefasController {
     @GetMapping
     @Operation(summary = "Busca tarefas por email", description = "busca tarefas cadastradas por email")
     @ApiResponse(responseCode = "200", description = "Tarefa salva com sucesso")
+    @ApiResponse(responseCode = "403", description = "Email não encontrado")
+    @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<List<TarefaDTOResponse>> buscaTarefaPorEmail(@RequestHeader(name = "Authorization", required = false) String token) {
         return ResponseEntity.ok(tarefaService.buscaTarefasPorEmail(token));
@@ -58,6 +62,8 @@ public class TarefasController {
     @DeleteMapping
     @Operation(summary = "Deleta tarefas por ID", description = "Deleta tarefas cadastradas por ID")
     @ApiResponse(responseCode = "200", description = "Tarefa deletada")
+    @ApiResponse(responseCode = "403", description = "Tareda id não encontrada")
+    @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<Void> deletaTarefaPorId(@RequestParam("id") String id,
                                                   @RequestHeader(name = "Authorization", required = false) String token) {
@@ -68,6 +74,8 @@ public class TarefasController {
     @PatchMapping
     @Operation(summary = "Altera status de tarefas", description = "Altera status das tarefas cadastradas")
     @ApiResponse(responseCode = "200", description = "Status da tarefa alterada com sucesso")
+    @ApiResponse(responseCode = "403", description = "Tareda id não encontrada")
+    @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<TarefaDTOResponse> alteraStatusDeNotificacao(
             @RequestParam("status") StatusNotificacaoEnum statusNotificacaoEnum,
@@ -79,6 +87,8 @@ public class TarefasController {
     @PutMapping
     @Operation(summary = "Altera dados de tarefas", description = "Alter tarefas cadastradas")
     @ApiResponse(responseCode = "200", description = "Tarefa alterada com sucesso")
+    @ApiResponse(responseCode = "403", description = "Tareda id não encontrada")
+    @ApiResponse(responseCode = "401", description = "Usuário não autorizado")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<TarefaDTOResponse> updateTarefas(@RequestBody TarefaDTORequest tarefaDTO,
                                                            @RequestParam("id") String id,

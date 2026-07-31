@@ -29,7 +29,7 @@ public class UsuarioController {
     @PostMapping
     @Operation(summary = "Salvar usuários", description = "Cria um novo usuário")
     @ApiResponse(responseCode = "200", description = "Usuário salvo com sucesso")
-    @ApiResponse(responseCode = "400", description = "Usuário já cadastrado")
+    @ApiResponse(responseCode = "409", description = "Usuário já cadastrado")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<UsuarioDTOResponse> salvarUsuario(@RequestBody UsuarioDTORequest usuarioDTO) {
         return ResponseEntity.ok(usuarioService.salvarUsuario(usuarioDTO));
@@ -47,7 +47,8 @@ public class UsuarioController {
     @GetMapping
     @Operation(summary = "Buscar dados de usuários por Email", description = "Buscar dados do usuário")
     @ApiResponse(responseCode = "200", description = "Usuário encontrado")
-    @ApiResponse(responseCode = "404", description = "Usuário não encontrado")
+    @ApiResponse(responseCode = "403", description = "Usuário não cadastrado")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<UsuarioDTOResponse> buscaUsuarioPorEmail(@RequestParam("email") String email,
                                                                    @RequestHeader(name = "Authorization", required = false) String token){
@@ -57,7 +58,8 @@ public class UsuarioController {
     @DeleteMapping("/{email}")
     @Operation(summary = "Deleta usuários por email", description = "Deleta usuário")
     @ApiResponse(responseCode = "200", description = "Usuário deletado")
-    @ApiResponse(responseCode = "404", description = "Usuário não encontado")
+    @ApiResponse(responseCode = "403", description = "Usuário não encontado")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<Void> deletarUsuarioPorEmail(@PathVariable String email,
                                                        @RequestHeader(name = "Authorization", required = false) String token){
@@ -68,7 +70,8 @@ public class UsuarioController {
     @PutMapping
     @Operation(summary = "Atualizar dados de usuários", description = "Atualizar dados")
     @ApiResponse(responseCode = "200", description = "Usuário atualizado com sucesso")
-    @ApiResponse(responseCode = "404", description = "Usuário não cadastrado")
+    @ApiResponse(responseCode = "403", description = "Usuário não cadastrado")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<UsuarioDTOResponse> atualizaDadosUsuario(@RequestBody UsuarioDTORequest usuarioDTO,
                                                                    @RequestHeader(name = "Authorization", required = false) String token) {
@@ -78,7 +81,8 @@ public class UsuarioController {
     @PutMapping("/endereco")
     @Operation(summary = "Atualiza endereço de usuário", description = "Atualiza endereço do usuário")
     @ApiResponse(responseCode = "200", description = "Endereço atualizado com sucesso")
-    @ApiResponse(responseCode = "404", description = "Usuário não encontado")
+    @ApiResponse(responseCode = "403", description = "Usuário não encontado")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<EnderecoDTOResponse> atualizarDadosEndereco(@RequestBody EnderecoDTORequest enderecoDTO,
                                                                       @RequestParam("id") Long id,
@@ -89,7 +93,8 @@ public class UsuarioController {
     @PutMapping("/telefone")
     @Operation(summary = "Atualiza telefone de usuário", description = "Atualiza telefone do usuário")
     @ApiResponse(responseCode = "200", description = "Telefone atualizado com sucesso")
-    @ApiResponse(responseCode = "404", description = "Usuário não encontado")
+    @ApiResponse(responseCode = "403", description = "Usuário não encontado")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<TelefoneDTOResponse> atualizarDadosTelefone(@RequestBody TelefoneDTORequest telefoneDTO,
                                                                       @RequestParam("id") Long id,
@@ -100,7 +105,8 @@ public class UsuarioController {
     @PostMapping("/endereco")
     @Operation(summary = "Salva endereço de usuário", description = "Salva endereço do usuário")
     @ApiResponse(responseCode = "200", description = "Endereço salvo com sucesso")
-    @ApiResponse(responseCode = "404", description = "Usuário não encontado")
+    @ApiResponse(responseCode = "403", description = "Usuário não encontado")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<EnderecoDTOResponse> cadastraEndereco(@RequestBody EnderecoDTORequest enderecoDTO,
                                                                 @RequestHeader(name = "Authorization", required = false) String token){
@@ -110,7 +116,8 @@ public class UsuarioController {
     @PostMapping("/telefone")
     @Operation(summary = "Salva telefone de usuário", description = "Salva telefone do usuário")
     @ApiResponse(responseCode = "200", description = "telefone salvo com sucesso")
-    @ApiResponse(responseCode = "404", description = "Usuário não encontado")
+    @ApiResponse(responseCode = "403", description = "Usuário não encontado")
+    @ApiResponse(responseCode = "401", description = "Credenciais inválidas")
     @ApiResponse(responseCode = "500", description = "Error de servidor")
     public ResponseEntity<TelefoneDTOResponse> cadastraTelefone(@RequestBody TelefoneDTORequest telefoneDTO,
                                                                 @RequestHeader(name = "Authorization", required = false) String token) {
